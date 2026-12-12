@@ -468,7 +468,7 @@ a{color:#0B3B5D}a:hover{color:#06263D}
 <article class="card hcard">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
 <span style="font-size: 11px; letter-spacing: .16em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: #0B3B5D; color: #F8EFD8">{{h.type}}</span>
-<span class="rate" aria-label="{{h.rateAria}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A04A" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg>{{h.rate}}</span>
+<sc-if value="{{h.rate}}" hint-placeholder-val="{{ true }}"><span class="rate" aria-label="{{h.rateAria}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A04A" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"></path></svg>{{h.rate}}</span></sc-if>
 </div>
 <h3 style="margin: 4px 0 0; font-family: 'Bodoni Moda', serif; font-size: 24px; font-weight: 600; line-height: 1.15">{{h.name}}</h3>
 <p style="margin: 0; font-size: 15px; display: inline-flex; gap: 8px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4E6B3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{h.town}}</p>
@@ -476,7 +476,7 @@ a{color:#0B3B5D}a:hover{color:#06263D}
 <sc-for list="{{h.tags}}" as="tg" hint-placeholder-count="2"><span class="htag">{{tg}}</span></sc-for>
 </div>
 <p style="margin: 0; font-size: 14px; color: #3F5566; line-height: 1.55">{{h.note}}</p>
-<a href="{{h.url}}" class="hlink">Voir l'annonce <span aria-hidden="true">→</span></a>
+<a href="{{h.url}}" class="hlink">{{h.cta}} <span aria-hidden="true">→</span></a>
 </article>
 </sc-for>
 </div>
@@ -777,10 +777,14 @@ window.Component = class Component extends DCLogic {
     programme.forEach((x, i) => { x.newDay = i === 0 || x.day !== programme[i - 1].day; x.rowCls = 'tl-row ' + (i % 2 === 0 ? 'L' : 'R'); });
     const CYB = 'https://www.cybevasion.fr/gites-la-couyere-v14805.html', EXP = 'https://www.expedia.fr/Janze-Hotels.d6199312.Guide-Voyage-Hotels', CHD = 'https://www.chambres-hotes.fr/chambres-hotes_janze_14727.html';
     const hAll = [
+      { cat: 'hote', type: 'Chambres d’hôtes', name: 'Chambres d’hôtes du Theil', town: 'Le Theil-de-Bretagne', rate: '', tags: ['Conseillé par le domaine'], note: 'M. Debroise · 06 07 66 78 31', url: 'tel:+33607667831', cta: 'Appeler' },
+      { cat: 'hote', type: 'Chambres d’hôtes', name: 'Chambres d’hôtes de Sainte-Colombe', town: 'Sainte-Colombe', rate: '', tags: ['Conseillé par le domaine'], note: 'Mme Gastel · 06 60 57 00 83', url: 'tel:+33660570083', cta: 'Appeler' },
+      { cat: 'gite', type: 'Gîte de groupe', name: 'Gîte de la Béguinais', town: 'Thourie', rate: '', tags: ['Conseillé par le domaine'], note: 'Pratique pour venir à plusieurs · 06 60 41 59 07', url: 'tel:+33660415907', cta: 'Appeler' },
+      { cat: 'hotel', type: 'Hôtel', name: 'Le Relais de Janzé', town: 'Janzé', rate: '', tags: ['Conseillé par le domaine'], note: 'L’hôtel le plus proche du domaine · 02 99 47 05 10', url: 'tel:+33299470510', cta: 'Appeler' },
       { cat: 'gite', type: 'Gîte', name: 'KERKASA', town: 'Tresbœuf · 4 km du domaine', rate: '9,6/10', tags: ['8 pers.', '3 chambres'], note: 'Grande maison de campagne, idéale entre amis.', url: CYB },
       { cat: 'gite', type: 'Gîte', name: 'Maison de caractère', town: 'Janzé · 8 km du domaine', rate: '9,7/10', tags: ['10 pers.'], note: 'Grande maison pour une tribu au complet.', url: CYB },
       { cat: 'gite', type: 'Villa', name: 'Villa Lusyana', town: 'Janzé · 3 km du domaine', rate: '8,5/10', tags: ['14 pers.', '4 chambres'], note: 'La plus grande capacité, à deux pas du domaine.', url: CYB },
-      { cat: 'gite', type: 'Gîte ★★★', name: 'Gîte la Rigaudière', town: 'Le Theil-de-Bretagne · 7,5 km', rate: '8,8/10', tags: ['9 pers.', '3 chambres'], note: 'Gîte classé 3 étoiles au calme.', url: CYB },
+      { cat: 'gite', type: 'Gîte ★★★', name: 'Gîte la Rigaudière', town: 'Le Theil-de-Bretagne · 7,5 km', rate: '8,8/10', tags: ['Conseillé par le domaine', '9 pers.', '3 chambres'], note: 'Gîte de groupe classé 3 étoiles, au calme · 06 70 70 94 17', url: 'tel:+33670709417', cta: 'Appeler' },
       { cat: 'hote', type: 'Chambres d’hôtes', name: 'Un petit coin de paradis', town: 'Tresbœuf · 5 km du domaine', rate: '9,1/10', tags: ['jusqu’à 12 pers.', '4 chambres'], note: 'Chez l’habitant, plusieurs chambres.', url: CYB },
       { cat: 'hote', type: 'Chambres d’hôtes', name: 'La Malvrais', town: 'Janzé · 6,5 km du domaine', rate: '9,3/10', tags: ['6 pers.', '3 chambres'], note: 'Chambres chez l’habitant, cadre champêtre.', url: CYB },
       { cat: 'hote', type: 'Chambre d’hôtes', name: 'Chez Lilie', town: 'Le Sel-de-Bretagne · 8 km', rate: '9,6/10', tags: ['2 pers.'], note: 'Parfait pour un couple.', url: CYB },
@@ -794,7 +798,7 @@ window.Component = class Component extends DCLogic {
     ];
     const hf = s.hfilter || 'all';
     const hFilters = [['all', 'Tout'], ['gite', 'Gîtes & locations'], ['hote', 'Chambres d’hôtes'], ['hotel', 'Hôtels']].map(([id, label]) => ({ label, n: id === 'all' ? hAll.length : hAll.filter((h) => h.cat === id).length, cls: hf === id ? 'hpill on' : 'hpill', pressed: hf === id ? 'true' : 'false', pick: () => this.setState({ hfilter: id }) }));
-    const hebergements = hAll.filter((h) => hf === 'all' || h.cat === hf).map((h) => ({ ...h, rateAria: 'Note ' + h.rate }));
+    const hebergements = hAll.filter((h) => hf === 'all' || h.cat === hf).map((h) => ({ cta: 'Voir l’annonce', ...h, rateAria: 'Note ' + h.rate }));
     const navettes = [
       { name: 'Breizhcab Limousine', town: 'Rennes', desc: 'Minibus et minicars avec chauffeur pour les retours pendant et après la soirée. 5/5 sur Mariages.net.', url: 'https://www.mariages.net/bus-mariage/breizhcab-limousine--e179877' },
       { name: 'Izydrive', town: 'Rennes', desc: 'Transferts d’invités en minibus, service retour et chauffeurs à la demande.', url: 'https://www.mariages.net/bus-mariage/izydrive--e129647' },
